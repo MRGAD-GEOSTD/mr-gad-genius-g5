@@ -953,12 +953,15 @@
     /* النجوم */
     ctx.fillStyle = '#8a6b00'; ctx.font = '700 25px Cairo, sans-serif';
     ctx.fillText('نجوم المراحل', W / 2, 718);
-    const stars = totalStars(), perRow = 14, gap = 44, r = 12;
-    for (let row = 0; row < 3; row++) {
-      const rowStars = Math.min(perRow, Math.max(0, stars - row * perRow));
+    const stars = totalStars(), gap = 44, r = 12, rows = 3;
+    const perRow = Math.ceil(MAX_STARS / rows);
+    for (let row = 0; row < rows; row++) {
+      const slots = Math.min(perRow, MAX_STARS - row * perRow);
+      if (slots <= 0) break;
+      const rowStars = Math.min(slots, Math.max(0, stars - row * perRow));
       const y = 750 + row * 30;
-      const startX = W / 2 + ((perRow - 1) * gap) / 2;
-      for (let i = 0; i < perRow; i++) drawStar(ctx, startX - i * gap, y, r, i < rowStars ? '#D4AC0D' : '#e8dcc0');
+      const startX = W / 2 + ((slots - 1) * gap) / 2;
+      for (let i = 0; i < slots; i++) drawStar(ctx, startX - i * gap, y, r, i < rowStars ? '#D4AC0D' : '#e8dcc0');
     }
 
     /* الختم */
