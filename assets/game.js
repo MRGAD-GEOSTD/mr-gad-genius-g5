@@ -11,8 +11,8 @@
     introNote: 'لعبة مراجعة منهج الدراسات الاجتماعية للصف الخامس الابتدائي: ١١ مرحلة باسم الدروس، امتحان شامل، وشهادة باسم الطالب.',
     metaDesc: '', cover: 'assets/cover.jpg',
     certLine: 'لعبة عباقرة الدراسات مع مستر جاد  —  الصف الخامس الابتدائي',
-    siteUrl: 'mrgad-geostd.github.io/mr-gad-genius-g4',
-    storageKey: 'mrGadGeniusG4_v1'
+    siteUrl: 'mrgad-geostd.github.io/mr-gad-genius-g5',
+    storageKey: 'mrGadGeniusG5_v1'
   }, window.GAME_CONFIG || {});
   const STORE = CFG.storageKey;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -1006,11 +1006,11 @@
     const exRaw = S.exam || { score: 0, total: G.exam.length, grade: '—' };
   const bestScore = Math.max(exRaw.score || 0, exRaw.best || 0);
   const ex = { score: bestScore, total: exRaw.total || G.exam.length, grade: exRaw.grade || '—' };
-    return 'السلام عليكم مستر جاد \nأنا ' + S.name + ' من الصف الخامس الابتدائي.\n' +
-      'خلصت لعبة «عباقرة الدراسات» \n' +
-      'النجوم: ' + totalStars() + ' من ' + MAX_STARS + '\n' +
-      'الامتحان الشامل: ' + ex.score + ' من ' + ex.total + ' — ' + ex.grade + '\n' +
-      'اللعبة: https://mrgad-geostd.github.io/mr-gad-genius-g4/';
+    return 'السلام عليكم مستر جاد \nأنا ' + S.name + ' من ' + CFG.gradeFull + '.\n' +
+      'خلصت لعبة «عباقرة الدراسات»\n' +
+      'النجوم: ' + ar(totalStars()) + ' من ' + ar(MAX_STARS) + '\n' +
+      'الامتحان الشامل: ' + ar(ex.score) + ' من ' + ar(ex.total) + ' — ' + ex.grade + '\n' +
+      'اللعبة: https://' + CFG.siteUrl + '/';
   }
   $('#btn-download') && $('#btn-download').addEventListener('click', () => {
     sfx.tap();
@@ -1032,9 +1032,9 @@
   $('#btn-share') && $('#btn-share').addEventListener('click', async () => {
     sfx.tap();
     const cv = $('#cert-canvas');
-    const text = 'أنا ' + S.name + ' وخلصت لعبة «عباقرة الدراسات مع مستر جاد»!  ' + totalStars() + ' نجمة ونتيجة الامتحان ' +
-      (S.exam ? S.exam.score + '/' + S.exam.total : '—') + '. العبوا معايا:';
-    const url = 'https://mrgad-geostd.github.io/mr-gad-genius-g4/';
+    const text = 'أنا ' + S.name + ' وخلصت لعبة «عباقرة الدراسات مع مستر جاد»!  ' + ar(totalStars()) + ' نجمة ونتيجة الامتحان ' +
+      (S.exam ? ar(S.exam.score) + '/' + ar(S.exam.total) : '—') + '. العبوا معايا:';
+    const url = 'https://' + CFG.siteUrl + '/';
     try {
       const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
       const file = new File([blob], 'شهادة-عباقرة-الدراسات.png', { type: 'image/png' });
@@ -1118,6 +1118,7 @@
       const gs = document.querySelector('.game-sub'); if (gs) gs.textContent = CFG.introSub;
       const cs = document.querySelector('.cover-side-sub'); if (cs) cs.textContent = CFG.introNote;
       const ct = document.querySelector('.cover-side-title'); if (ct) ct.textContent = CFG.titleFull;
+      const fs = document.getElementById('feat-stages'); if (fs) fs.textContent = ' ' + ar(G.stages.length) + ' مرحلة باسم دروس المنهج';
     } catch (e) {}
   })();
 })();
